@@ -28,14 +28,16 @@ updates:
     cooldown:
       default-days: 5
     ignore:
-      # @vitejs/plugin-react 6.1.1, the newest, peers on
-      # oxc-transform-react ^0.145.0, which for a 0.x version means 0.145.x
-      # only. Dependabot offered 0.150.0 anyway, in the group PR #93, and
-      # wrote a lockfile npm ci accepts while a fresh npm install fails with
-      # ERESOLVE. Held at 0.145.x until the plugin widens the range, which
-      # its own release will do.
+      # @vitejs/plugin-react 6.2.1, the locked release, peers on
+      # oxc-transform-react >=0.152.0 <0.157.0. Dependabot offered 0.150.0
+      # against an older range, in the group PR #93, and wrote a lockfile
+      # npm ci accepts while a fresh npm install fails with ERESOLVE. #159
+      # then moved the plugin to 6.2.1 with the pin still at 0.145.0, and
+      # a fresh install failed the same way until the pin moved to 0.156.0.
+      # Held below 0.157.0 until a plugin release widens the range. Move
+      # the pin and this line with the plugin.
       - dependency-name: oxc-transform-react
-        versions: [">=0.146.0"]
+        versions: [">=0.157.0"]
     groups:
       # vitest and @vitest/* peer-depend on each other's exact version, so a
       # major split across two PRs cannot install in either. First match
