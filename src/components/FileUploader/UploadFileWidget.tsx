@@ -2,6 +2,7 @@ import { type ChangeEvent, useState } from "react";
 import { useAddPhoto, useUploadsOffered } from "../../queries";
 import FileUploader from "./FileUploader";
 import "./UploadFileWidget.css";
+import { photoUrl } from "../../images";
 import { uploadToCloudinary } from "./cloudinary";
 
 const UploadFileWidget = () => {
@@ -54,7 +55,7 @@ const UploadFileWidget = () => {
           {urls.map((url) => (
             <img
               key={url}
-              src={url}
+              src={photoUrl(url)}
               // Height is fixed; the width follows the photo's own ratio,
               // which is not known until it arrives.
               height={80}

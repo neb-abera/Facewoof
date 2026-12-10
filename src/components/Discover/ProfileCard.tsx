@@ -1,4 +1,4 @@
-import { avatarUrl } from "../../images";
+import { avatarUrl, photoUrl } from "../../images";
 import type { FeedCard } from "../../types";
 import "./profileCard.css";
 
@@ -14,7 +14,7 @@ interface ProfileCardProps {
   top?: boolean;
 }
 
-// The avatar circle is w-24; placedog is asked for twice that.
+// The avatar circle is w-24; the square file is twice that.
 const AVATAR_PX = 96;
 
 export default function ProfileCard({ user, top = true }: ProfileCardProps) {
@@ -85,7 +85,7 @@ export default function ProfileCard({ user, top = true }: ProfileCardProps) {
                 >
                   <img
                     className="w-full no-image-drag"
-                    src={url}
+                    src={photoUrl(url)}
                     // The roster's photos are 500x400; an upload's own
                     // ratio takes over once it has loaded.
                     width={500}

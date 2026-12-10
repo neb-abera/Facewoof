@@ -126,8 +126,10 @@ describe("a stored photo URL", () => {
       "https://res.cloudinary.com:8443/abera/image/upload/a.jpg",
     ],
     ["a non-image path", "https://res.cloudinary.com/abera/raw/upload/a.html"],
-    // Nobody can upload to the demo host, so a NEW photo cannot be there.
-    ["the demo host", "https://placedog.net/500/500?id=1"],
+    // Nobody can upload a demo roster photo, so a NEW photo cannot be one.
+    ["a demo roster photo", "/demo-dogs/01.webp"],
+    // The roster's old host, which no longer serves images.
+    ["the old demo host", "https://placedog.net/500/500?id=1"],
   ])("is refused as a profile photo when it is %s", async (_label, url) => {
     const res = await post("/api/photos", { photoUrl: url });
     expect(res.status).toBe(400);
@@ -148,29 +150,37 @@ describe("a stored photo URL", () => {
     expect((await post("/api/photos", { photoUrl: other })).status).toBe(400);
   });
 
-  it("on a post may also be the demo roster's host, and nothing else", async () => {
+  it("on a post may also be a demo roster photo, and nothing else", async () => {
     const packet = (photo_url: unknown) => ({
       packet: { pack_id: 1, body: "hello", photo_url },
     });
-    for (const fine of [GOOD, "https://placedog.net/500/500?id=1", "", null]) {
+    for (const fine of [GOOD, "/demo-dogs/07.webp", "", null]) {
       const res = await post("/api/makePost", packet(fine));
       expect(res.status, String(fine)).toBe(200);
     }
-    for (const bad of ["https://evil.example/a.gif", "javascript:alert(1)"]) {
+    for (const bad of [
+      "https://evil.example/a.gif",
+      "javascript:alert(1)",
+      "https://placedog.net/500/500?id=1",
+      "/demo-dogs/../../etc/passwd",
+      "/demo-dogs/07.webp?x",
+      "//evil.example/demo-dogs/07.webp",
+      "/demo-dogs/7.webp",
+    ]) {
       const res = await post("/api/makePost", packet(bad));
       expect(res.status, bad).toBe(400);
     }
   });
 
   it("shares its host list with the CSP's img-src", () => {
-    expect(IMAGE_SOURCES).toEqual([
-      "https://res.cloudinary.com",
-      "https://placedog.net",
-    ]);
+    expect(IMAGE_SOURCES).toEqual(["https://res.cloudinary.com"]);
     for (const source of IMAGE_SOURCES) {
       expect(isAllowedImageUrl(`${source}/x/image/upload/a.jpg`)).toBe(true);
     }
-    expect(isUploadedImageUrl("https://placedog.net/1", {})).toBe(false);
+    // The demo roster is same-origin, covered by the CSP's 'self'.
+    expect(isAllowedImageUrl("/demo-dogs/11.webp")).toBe(true);
+    expect(isUploadedImageUrl("/demo-dogs/11.webp", {})).toBe(false);
+    expect(isAllowedImageUrl("https://placedog.net/500/400?id=1")).toBe(false);
   });
 });
 

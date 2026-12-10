@@ -134,17 +134,17 @@ test("the hero photo is sized for the page, not the camera", async ({
   expect(box?.height).toBeGreaterThan(400);
 });
 
-test("the document opens connections to the photo hosts early", async ({
+test("the document opens a connection to the photo host early", async ({
   page,
 }) => {
   await page.goto("/");
   const hosts = await page
     .locator('link[rel="preconnect"]')
     .evaluateAll((links) => links.map((l) => l.getAttribute("href")));
-  expect(hosts).toEqual(["https://placedog.net", "https://res.cloudinary.com"]);
+  expect(hosts).toEqual(["https://res.cloudinary.com"]);
 
-  // The same two hosts the CSP lets images come from; a third would be a
-  // preconnect to somewhere no image can load from.
+  // The same host the CSP lets images come from beside 'self'; another
+  // would be a preconnect to somewhere no image can load from.
   const csp =
     (await page.request.get("/")).headers()["content-security-policy"] ?? "";
   const imgSrc = csp.split(";").find((d) => d.trim().startsWith("img-src"));

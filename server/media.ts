@@ -6,21 +6,25 @@
  * the URLs the API will store for a photo or a post (server/api/schemas.ts),
  * and where uploads actually go. They all read this module.
  *
- * Two hosts. res.cloudinary.com is where uploads land. placedog.net is the
- * demo roster: every seeded profile photo lives there, a demo account's own
- * photos are copies of those rows, and a post carries its author's profile
- * photo — so a post has to be allowed to name it even though nobody can
- * upload to it.
+ * One host. res.cloudinary.com is where uploads land. The demo roster's
+ * photos are this app's own static files, /demo-dogs/NN.webp (public/
+ * demo-dogs, sources in its CREDITS.md), so the CSP's 'self' already covers
+ * them. A demo account's own photos are copies of those rows, and a post
+ * carries its author's profile photo, so a post has to be allowed to name
+ * one even though nobody can upload to it.
+ *
+ * The roster used to come from placedog.net. On 2026-12-09 that host began
+ * answering with a Cloudflare challenge page, and every demo photo broke.
  */
 import crypto from "node:crypto";
 
 export const CLOUDINARY_HOST = "res.cloudinary.com";
-const DEMO_HOST = "placedog.net";
 
-/* For the CSP's img-src. */
-export const IMAGE_SOURCES = [CLOUDINARY_HOST, DEMO_HOST].map(
-  (host) => `https://${host}`,
-);
+/* A demo roster photo: the path the seeded rows store, under the app's base. */
+export const DEMO_PHOTO = /^\/demo-dogs\/\d{2}\.webp$/;
+
+/* For the CSP's img-src, beside 'self'. */
+export const IMAGE_SOURCES = [`https://${CLOUDINARY_HOST}`];
 
 const MAX_URL_LENGTH = 2048;
 
@@ -61,10 +65,9 @@ export function isUploadedImageUrl(raw: string, env: Env = process.env) {
   return Boolean(first) && second === "image" && third === "upload";
 }
 
-/* Any image the app may show: an upload, or the demo roster's host. */
+/* Any image the app may show: an upload, or a demo roster photo. */
 export function isAllowedImageUrl(raw: string, env: Env = process.env) {
-  if (isUploadedImageUrl(raw, env)) return true;
-  return parse(raw)?.hostname === DEMO_HOST;
+  return DEMO_PHOTO.test(raw) || isUploadedImageUrl(raw, env);
 }
 
 // ---- signed uploads ---------------------------------------------------------

@@ -66,6 +66,8 @@ beforeAll(async () => {
     "console.log(1)",
   );
   fs.writeFileSync(path.join(clientDir, "favicon.svg"), "<svg/>");
+  fs.mkdirSync(path.join(clientDir, "demo-dogs"));
+  fs.writeFileSync(path.join(clientDir, "demo-dogs", "07.webp"), "RIFF");
 
   const app = createApp({
     router: buildRouter(routes),
@@ -109,6 +111,14 @@ describe("what is served without a cookie", () => {
     expect(res.headers.get("cache-control")).toBe(
       "public, max-age=31536000, immutable",
     );
+    expect(res.headers.getSetCookie()).toEqual([]);
+  });
+
+  it("a demo roster photo is cached for a week and sets no cookie", async () => {
+    const res = await fetch(`${base}/demo-dogs/07.webp`);
+    expect(res.status).toBe(200);
+    expect(res.headers.get("content-type")).toBe("image/webp");
+    expect(res.headers.get("cache-control")).toBe("public, max-age=604800");
     expect(res.headers.getSetCookie()).toEqual([]);
   });
 

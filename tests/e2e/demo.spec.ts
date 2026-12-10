@@ -146,9 +146,13 @@ test("the discover feed shows dogs, and their photos actually load", async ({
   );
 
   // The avatar is the avatar-sized variant, not the 500x400 original.
-  expect(images.some((i) => /placedog\.net\/192\/192\?id=/.test(i.src))).toBe(
+  expect(images.some((i) => /\/demo-dogs\/\d{2}-192\.webp$/.test(i.src))).toBe(
     true,
   );
+  // The demo roster's photos are the app's own files. A third-party host
+  // can start refusing them (placedog.net did, on 2026-12-09).
+  const origin = new URL(page.url()).origin;
+  expect(images.every((i) => new URL(i.src).origin === origin)).toBe(true);
 
   expect(images.length).toBeGreaterThan(0);
   const broken = images.filter((i) => !i.loaded);

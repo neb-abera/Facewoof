@@ -12,6 +12,10 @@ const me = {
   owner_name: "Guest",
 } as unknown as User;
 
+/* A demo roster photo, as the seeded rows store it. */
+const demoPhoto = (n: number) =>
+  `/demo-dogs/${String(n % 12).padStart(2, "0")}.webp`;
+
 const dog = (id: number, name: string, likesMe: boolean | null): FeedCard => ({
   user_id: id,
   dog_name: name,
@@ -21,10 +25,7 @@ const dog = (id: number, name: string, likesMe: boolean | null): FeedCard => ({
   vaccination: true,
   distance: 0,
   user1_choice: likesMe,
-  photos: [
-    `https://placedog.net/500/400?id=${id}`,
-    `https://placedog.net/500/400?id=${id + 100}`,
-  ],
+  photos: [demoPhoto(id), demoPhoto(id + 6)],
   interests: ["fetch", null, "naps"],
 });
 
@@ -34,7 +35,7 @@ const renderStack = (users: FeedCard[], api = fakeApi()) => {
       <CardStack
         users={users}
         userData={me}
-        photos={["https://placedog.net/400?me"]}
+        photos={[demoPhoto(11)]}
         onRunningLow={() => {}}
         hasMore={false}
         searchKey={1}
@@ -120,10 +121,10 @@ test("only the top card's avatar and first photo load eagerly", async () => {
   expect(first?.getAttribute("loading")).toBe("eager");
   expect(second?.getAttribute("loading")).toBe("lazy");
 
-  // The avatar asks placedog for a 96px circle at 2x, not the 500x400
+  // The avatar is the 192px square, a 96px circle at 2x, not the 500x400
   // original; the carousel keeps the original.
-  expect(avatar?.src).toBe("https://placedog.net/192/192?id=1");
-  expect(first?.src).toBe("https://placedog.net/500/400?id=1");
+  expect(avatar?.getAttribute("src")).toBe("/demo-dogs/01-192.webp");
+  expect(first?.getAttribute("src")).toBe("/demo-dogs/01.webp");
 
   // The cards underneath can wait, all of them.
   for (const name of ["Luna", "Moss"]) {

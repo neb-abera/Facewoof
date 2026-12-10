@@ -76,8 +76,9 @@ export function createApp({ router, clientDir, checkDatabase }: AppOptions) {
 
   /*
    * helmet's default Content-Security-Policy is img-src 'self' data:, which
-   * blocks every dog photo: the demo roster's images come from placedog.net and
-   * uploads come back from Cloudinary. The page rendered with broken image icons
+   * blocked every dog photo: uploads come back from Cloudinary, and the demo
+   * roster's came from placedog.net until they became the app's own files in
+   * public/demo-dogs. The page rendered with broken image icons
    * in production and looked fine locally, because nothing here was exercised in
    * a browser against the built image until it was deployed.
    *
@@ -206,6 +207,12 @@ export function createApp({ router, clientDir, checkDatabase }: AppOptions) {
       setHeaders: (res, filePath) => {
         if (filePath.startsWith(path.join(clientDir, "assets") + path.sep)) {
           res.setHeader("Cache-Control", "public, max-age=31536000, immutable");
+        } else if (
+          filePath.startsWith(path.join(clientDir, "demo-dogs") + path.sep)
+        ) {
+          // The demo roster's photos. Their names carry no hash, but a
+          // replaced photo is a new name too: one week, then revalidate.
+          res.setHeader("Cache-Control", "public, max-age=604800");
         } else if (filePath.endsWith(`${path.sep}index.html`)) {
           res.setHeader("Cache-Control", documentCaching["Cache-Control"]);
         }
