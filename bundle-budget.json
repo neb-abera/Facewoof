@@ -1,7 +1,7 @@
 {
-  "//": "gzip -9 bytes a first visit downloads, checked by scripts/check-bundle-budget.sh (make budget, and CI's production image job). Set about 10% above the measured build on 2026-09-24: entryJs 94019, entryCss 18843, initialTotal 129422. React 19.3.0 added 8480 bytes to the entry chunk over 19.2.8, measured on main with nothing else changed. CONTRIBUTING.md says how to raise one deliberately.",
+  "//": "gzip -9 bytes a first visit downloads, checked by scripts/check-bundle-budget.sh (make budget, and CI's production image job). Measured on 2026-12-09 with make budget: entryJs 109752, entryCss 17455, initialTotal 128046. entryJs is set about 10% above that. Vite 8.4.0 (rolldown 1.3.4) folds the queries chunk into the entry script. On main, Vite 8.3.5 shipped that chunk separately, and index.html modulepreloaded it on every first visit: entryJs 94183 plus about 16377 for the chunk. The first visit now downloads 808 fewer script bytes and 2245 fewer bytes in all (initialTotal 130291 on main). entryCss and initialTotal keep their 2026-09-24 budgets. CONTRIBUTING.md says how to raise one deliberately.",
   "budgets": {
-    "entryJs": 103400,
+    "entryJs": 120700,
     "entryCss": 20200,
     "initialTotal": 142000
   }
