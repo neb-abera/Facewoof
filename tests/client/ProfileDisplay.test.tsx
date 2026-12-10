@@ -27,16 +27,13 @@ const biscuit = {
 const friend = {
   user_id: 9,
   dog_name: "Rex",
-  photos: ["https://placedog.net/300"],
+  photos: ["/demo-dogs/03.webp"],
 } as unknown as Friend;
 
 const api = () =>
   fakeApi()
     .on("GET", "/api/profilephoto", () =>
-      ok([
-        { url: "https://placedog.net/1" },
-        { url: "https://placedog.net/2" },
-      ]),
+      ok([{ url: "/demo-dogs/01.webp" }, { url: "/demo-dogs/02.webp" }]),
     )
     .on("GET", "/api/friends", () => ok([friend]))
     .on("GET", "/api/getpacks", () =>

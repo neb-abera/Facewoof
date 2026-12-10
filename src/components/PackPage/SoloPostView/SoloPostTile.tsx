@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import { photoUrl } from "../../../images";
 
 interface SoloPostTileProps {
   img: string | null;
@@ -53,7 +54,7 @@ const SoloPostTile = ({
           {img ? (
             <img
               style={styles.pfp}
-              src={img}
+              src={photoUrl(img)}
               width={100}
               height={80}
               loading="lazy"

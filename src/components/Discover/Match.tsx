@@ -1,6 +1,7 @@
 import { useNavigate } from "react-router-dom";
 import type { FeedCard, User } from "../../types";
 import "./match.css";
+import { photoUrl } from "../../images";
 
 interface AvatarProps {
   className: string;
@@ -15,7 +16,7 @@ const Avatar = ({ className, src, name }: AvatarProps) =>
     // before the stylesheet does.
     <img
       className={`w-full ${className}`}
-      src={src}
+      src={photoUrl(src)}
       width={400}
       height={400}
       decoding="async"

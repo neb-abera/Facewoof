@@ -1,4 +1,4 @@
-import { avatarUrl } from "../../images";
+import { avatarUrl, photoUrl } from "../../images";
 import type { Friend } from "../../types";
 import "./profileCardGeneral.css";
 
@@ -66,7 +66,7 @@ export default function ProfileCardGeneral({ user }: { user: Friend }) {
                 >
                   <img
                     className="w-full"
-                    src={url}
+                    src={photoUrl(url)}
                     width={500}
                     height={400}
                     loading="lazy"

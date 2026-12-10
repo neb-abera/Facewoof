@@ -322,14 +322,15 @@ export const EditProfileBody = z.object({
  * A photo URL is stored and later rendered to other people, so it is not
  * "any URL": https, on a host the CSP's img-src also allows (server/media.ts
  * is the one list), and for a new profile photo, under this deployment's own
- * Cloudinary cloud — the only thing an upload can produce.
+ * Cloudinary cloud — the only thing an upload can produce. A post may also
+ * name one of the demo roster's own photos, a path such as /demo-dogs/07.webp.
  */
 const uploadedImageUrl = z
   .url()
   .refine((url) => isUploadedImageUrl(url), "must be an uploaded photo's URL");
 
 const allowedImageUrl = z
-  .url()
+  .string()
   .refine((url) => isAllowedImageUrl(url), "must be a photo this app hosts");
 
 export const PhotoBody = z.object({ photoUrl: uploadedImageUrl });

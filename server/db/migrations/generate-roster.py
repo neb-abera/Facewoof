@@ -121,8 +121,11 @@ out.append(
     + ",\n".join(rows) + "\nON CONFLICT (owner_email) DO NOTHING;")
 out.append("")
 
-# The fixture's photos were gray dummyimage placeholders. placedog.net serves
-# real dog photos at a stable id, which makes the discover feed worth showing.
+# The fixture's photos were gray dummyimage placeholders. placedog.net served
+# real dog photos at a stable id, which made the discover feed worth showing.
+# This file keeps emitting those URLs, because 0002 is already applied and
+# must stay what it was. Migration 0011 rewrites every one of them to the
+# app's own files in public/demo-dogs.
 photos = ["  (1, 'https://placedog.net/500/400?id=7')"]
 for u in users:
     uid = int(u['user_id'])

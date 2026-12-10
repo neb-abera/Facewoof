@@ -2,7 +2,7 @@ import { FaPen } from "react-icons/fa";
 import "./profile.css";
 import defaultDog from "../../assets/default-dog.svg";
 import useUserContext from "../../hooks/useUserContext";
-import { avatarUrl } from "../../images";
+import { avatarUrl, photoUrl } from "../../images";
 import { usePhotos } from "../../queries";
 import FriendsList from "./FriendsList";
 
@@ -167,7 +167,7 @@ const ProfileDisplay = () => {
                 {gallery.map((url) => (
                   <div key={url} className="carousel-item">
                     <img
-                      src={url}
+                      src={photoUrl(url)}
                       className="profile__gallery-photo"
                       width={280}
                       height={224}

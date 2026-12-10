@@ -149,7 +149,7 @@ test("the CSP allows no inline or third-party styles and fonts, and blocks nothi
   expect(policy, "no inline styles anywhere").not.toContain("'unsafe-inline'");
   expect(directive("script-src")).toBe("script-src 'self'");
   expect(directive("img-src")).toBe(
-    "img-src 'self' data: https://res.cloudinary.com https://placedog.net",
+    "img-src 'self' data: https://res.cloudinary.com",
   );
 
   // The two signed-out pages carry the <picture> hero (avif/webp/jpg from

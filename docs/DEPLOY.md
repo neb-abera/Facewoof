@@ -396,10 +396,10 @@ With neither mode configured the app hides photo upload.
 
    ```sql
    SELECT photo_id, user_id, url FROM profile_photos
-    WHERE url !~ '^https://(res\.cloudinary\.com|placedog\.net)/';
+    WHERE url !~ '^(https://res\.cloudinary\.com/|/demo-dogs/\d{2}\.webp$)';
    SELECT post_id, user_id, photo_url FROM posts
     WHERE photo_url IS NOT NULL
-      AND photo_url !~ '^https://(res\.cloudinary\.com|placedog\.net)/';
+      AND photo_url !~ '^(https://res\.cloudinary\.com/|/demo-dogs/\d{2}\.webp$)';
    ```
 
 ## Database roles: a runtime identity with no DDL
