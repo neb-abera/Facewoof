@@ -102,7 +102,7 @@ RUN npm run build
 # Prose linter, for scripts/check-prose.sh. Never built into anything: the
 # stage exists so the image is a FROM line Dependabot sees and bumps, and the
 # script reads it from here rather than pinning a version of its own.
-FROM jdkato/vale:v3.31.0@sha256:cfeb2c2df4fab5253273d4e12c6528454d15964f9a5bb1e88be586c212316cc5 AS vale
+FROM jdkato/vale:v3.32.0@sha256:2a88cb876a0713fbf4be3973285ef213360dbc8d8605414a8c83f06b6ce01d1b AS vale
 
 # The scanner CI runs, for its version only: trivy-action takes a version
 # input, and this FROM line is what Dependabot bumps. Nothing is built from
