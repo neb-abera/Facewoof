@@ -13,7 +13,7 @@
  *
  * Seeded and bounded. A failing run prints the seed and the shrunk input.
  */
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { describe, expect, it, vi } from "vitest";
 import zipcodes from "zipcodes";
 import { isAllowedImageUrl, isUploadedImageUrl } from "../../server/media.ts";
