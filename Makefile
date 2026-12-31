@@ -24,10 +24,11 @@ export HOST_UID
 export HOST_GID
 
 # Git Bash on Windows rewrites an argument that starts with a slash, so
-# `docker run -w /repo` reaches Docker as "C:/Program Files/Git/repo". This
-# turns the rewrite off for every recipe and every script a recipe runs.
-# Linux and macOS ignore it. scripts/check-container-paths.sh holds it.
-export MSYS_NO_PATHCONV := 1
+# `docker run -w /repo` reaches Docker as "C:/Program Files/Git/repo".
+# MSYS_NO_PATHCONV=1 on a docker run line turns the rewrite off for that
+# command alone. An export here would also reach git and curl, which then
+# cannot open a Git Bash path such as /tmp/x. Linux and macOS ignore the
+# setting. scripts/check-container-paths.sh holds it.
 
 # Image tags, container names and the compose network derive from the checkout
 # directory, so two worktrees of this repository never build over or test
@@ -105,8 +106,8 @@ LINT_IMAGE := $(shell sed -n 's|^FROM \(rhysd/actionlint:[^ ]*\) AS actionlint$$
 
 lint-ci: ## actionlint on the workflows and their run: blocks, shellcheck on scripts, container paths, workflow concurrency, version numbers
 	@test -n "$(LINT_IMAGE)" || { echo "error: no 'FROM rhysd/actionlint:... AS actionlint' stage in the Dockerfile" >&2; exit 1; }
-	$(DOCKER) run --rm --user $(HOST_UID):$(HOST_GID) -v $(CURDIR):/repo:ro -w /repo --entrypoint actionlint $(LINT_IMAGE) -color
-	$(DOCKER) run --rm --user $(HOST_UID):$(HOST_GID) -v $(CURDIR):/repo:ro -w /repo --entrypoint shellcheck $(LINT_IMAGE) scripts/*.sh
+	MSYS_NO_PATHCONV=1 $(DOCKER) run --rm --user $(HOST_UID):$(HOST_GID) -v $(CURDIR):/repo:ro -w /repo --entrypoint actionlint $(LINT_IMAGE) -color
+	MSYS_NO_PATHCONV=1 $(DOCKER) run --rm --user $(HOST_UID):$(HOST_GID) -v $(CURDIR):/repo:ro -w /repo --entrypoint shellcheck $(LINT_IMAGE) scripts/*.sh
 	scripts/check-container-paths.sh --self-test
 	scripts/check-container-paths.sh
 	scripts/check-concurrency.sh --self-test
@@ -224,7 +225,7 @@ e2e-signin: ## Sign-in tests against a mock OIDC provider (no Azure needed)
 	$(DOCKER) build --target final -t $(IMAGE) .
 	$(COMPOSE) up -d db
 	-$(DOCKER) rm -f $(IMAGE)-oidc-mock $(IMAGE)-signin
-	$(DOCKER) run -d --rm --name $(IMAGE)-oidc-mock --network $(NET) \
+	MSYS_NO_PATHCONV=1 $(DOCKER) run -d --rm --name $(IMAGE)-oidc-mock --network $(NET) \
 	  --network-alias oidc-mock \
 	  -e PORT=9000 -e ISSUER=http://oidc-mock:9000 -e CLIENT_ID=facewoof-test \
 	  -v "$(CURDIR)/tests/oidc-mock/server.ts:/app/server.ts:ro" \
