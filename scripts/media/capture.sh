@@ -12,6 +12,8 @@
 # inline only when it was uploaded through its own UI, so the README shows a
 # GIF (plays everywhere) and links the .mp4 for the full-quality clip.
 set -euo pipefail
+# Git Bash would rewrite the container paths below. See check-container-paths.sh.
+export MSYS_NO_PATHCONV=1
 
 cd "$(dirname "$0")/../.."
 
