@@ -102,7 +102,7 @@ RUN npm run build
 # Prose linter, for scripts/check-prose.sh. Never built into anything: the
 # stage exists so the image is a FROM line Dependabot sees and bumps, and the
 # script reads it from here rather than pinning a version of its own.
-FROM jdkato/vale:v3.32.0@sha256:2a88cb876a0713fbf4be3973285ef213360dbc8d8605414a8c83f06b6ce01d1b AS vale
+FROM jdkato/vale:v3.33.2@sha256:44df32de81a633335c5c4c3c3431afee884ed6495e66b23367b84b035990d127 AS vale
 
 # The scanner CI runs, for its version only: trivy-action takes a version
 # input, and this FROM line is what Dependabot bumps. Nothing is built from
@@ -119,7 +119,7 @@ FROM rhysd/actionlint:1.7.12@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fe
 # above: ZAP for the DAST baseline in checks.yml, ffmpeg and curl for
 # scripts/media/capture.sh. Nothing is built from them.
 FROM ghcr.io/zaproxy/zaproxy:2.17.1@sha256:d0fa70b1d435b883ed66ab97f8b50a5406dc75e9fbaeef80a8884293c8f9437c AS zap
-FROM linuxserver/ffmpeg:version-9.0-cli@sha256:a7182d4fe498feea393622b43513cfaecb3fd073dcd3c7f38e9d74a10a4e8702 AS ffmpeg
+FROM linuxserver/ffmpeg:version-9.1-cli@sha256:03edd818f750c2b144872eac9de11396efec9502fecebe4ad3491c84382dd07d AS ffmpeg
 FROM curlimages/curl:8.24.0@sha256:7e4453d5b75226300a567e6b7b865d8c0da503d1550bbf5cd57849d69c8d9d4c AS curl
 
 # ---- final ------------------------------------------------------------------
